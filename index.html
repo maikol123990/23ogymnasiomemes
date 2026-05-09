@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>23o Gymnasio Memes | Official Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="notification-area"></div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-user-shield modal-icon"></i>
+            <h3>Admin Access</h3>
+            <p>Εισάγετε τα στοιχεία για το Dashboard</p>
+            <input type="text" id="admin-user" placeholder="Username">
+            <input type="password" id="admin-pass" placeholder="Password">
+            <div class="modal-btns">
+                <button onclick="attemptLogin()" class="btn-login">Είσοδος</button>
+                <button onclick="closeLogin()" class="btn-cancel">Άκυρο</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p><i class="fas fa-cookie-bite"></i> Χρησιμοποιούμε cookies για την καλύτερη εμπειρία σας.</p>
+            <button onclick="handleCookies()" class="btn-login">Αποδοχή</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">23o<span>Memes</span></div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Αναζήτηση memes...">
+            </div>
+            <div class="nav-actions">
+                <i class="fas fa-home active" title="Home" onclick="goHome()"></i>
+                <div class="user-profile-nav"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="menu-group">
+                <div class="menu-item active" id="menu-home" onclick="filterPosts('all')">
+                    <i class="fas fa-fire"></i> Αρχική
+                </div>
+                <div class="menu-item" id="menu-fav" onclick="filterPosts('favorites')">
+                    <i class="fas fa-heart"></i> Αγαπημένα
+                </div>
+                <div class="menu-item" id="menu-save" onclick="filterPosts('saved')">
+                    <i class="fas fa-bookmark"></i> Αποθηκευμένα
+                </div>
+            </div>
+            <hr class="divider">
+            <p class="sidebar-label">ADMINISTRATION</p>
+            <div class="menu-item" id="admin-panel-btn" onclick="openLogin()">
+                <i class="fas fa-hammer"></i> Dashboard
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <main class="feed">
+            <!-- Creator Box -->
+            <div class="upload-container">
+                <div class="upload-header">
+                    <div class="user-avatar"></div>
+                    <input type="text" id="meme-caption" placeholder="Τι σκέφτεσαι, μαθητή;">
+                </div>
+                
+                <div id="image-preview-container" style="display: none;">
+                    <img id="image-preview" src="">
+                    <i class="fas fa-times-circle clear-preview" onclick="clearPreview()"></i>
+                </div>
+
+                <div class="upload-actions">
+                    <label for="file-input" class="upload-label">
+                        <i class="fas fa-image"></i> Προσθήκη Meme
+                    </label>
+                    <input type="file" id="file-input" accept="image/*" hidden onchange="showPreview(this)">
+                    <button class="post-submit-btn" onclick="createNewPost()">Δημοσίευση</button>
+                </div>
+            </div>
+
+            <div id="posts-feed">
+                <!-- Pinned Admin Post -->
+                <div class="post-card pinned-post" data-id="admin_announcement">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="user-avatar admin-logo-avatar admin-border"></div>
+                            <div class="post-meta">
+                                <div class="name-row">
+                                    <span class="username admin-name">Official_Admin</span>
+                                    <div class="admin-badge" data-tooltip="Official Admin Account">
+                                        <i class="fas fa-hammer"></i>
+                                    </div>
+                                </div>
+                                <span class="timestamp">Σύστημα</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-body">
+                        <h4 style="color: var(--accent); margin: 0 0 10px 0;">🚧 Site Under Development</h4>
+                        <p>Καλωσήρθατε στη νέα ψηφιακή γωνιά του 23ου Γυμνασίου. Το site είναι υπό κατασκευή. Ανεβάστε τα δικά σας memes ελεύθερα!</p>
+                    </div>
+                    <div class="post-footer">
+                        <div class="interaction" onclick="toggleLike(this, 'admin_announcement')">
+                            <i class="far fa-thumbs-up"></i> <span class="count">0</span>
+                        </div>
+                        <div class="interaction locked"><i class="fas fa-lock"></i> Favorite</div>
+                        <div class="interaction locked"><i class="fas fa-lock"></i> Save</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
